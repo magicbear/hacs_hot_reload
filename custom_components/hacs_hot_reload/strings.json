@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Enable HACS Hot Reload",
+        "description": "Hook HACS so installing or updating a custom integration does not require a full Home Assistant restart, as long as pip requirements and bundled native libraries did not change."
+      }
+    },
+    "abort": {
+      "already_configured": "HACS Hot Reload is already enabled."
+    }
+  }
+}

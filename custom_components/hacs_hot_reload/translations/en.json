@@ -1,0 +1,26 @@
+{
+  "title": "HACS Hot Reload",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Enable HACS Hot Reload",
+        "description": "Hook HACS so installing or updating a custom integration does not require a full Home Assistant restart, as long as pip requirements and bundled native libraries did not change."
+      }
+    },
+    "abort": {
+      "already_configured": "HACS Hot Reload is already enabled."
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Reload custom integration",
+      "description": "Manually hot-reload one custom integration. HACS already does this automatically on install/update when dependencies are unchanged.",
+      "fields": {
+        "domain": {
+          "name": "Domain",
+          "description": "Integration domain (custom_components folder name)."
+        }
+      }
+    }
+  }
+}

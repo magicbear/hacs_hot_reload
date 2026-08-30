@@ -1,0 +1,26 @@
+{
+  "title": "HACS 热重载",
+  "config": {
+    "step": {
+      "user": {
+        "title": "启用 HACS 热重载",
+        "description": "接管 HACS 的安装/更新流程：只要 pip 依赖和捆绑的原生库没有变化，就不需要重启整个 Home Assistant。"
+      }
+    },
+    "abort": {
+      "already_configured": "HACS 热重载已经启用。"
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "重载自定义集成",
+      "description": "手动热重载一个自定义集成。HACS 安装/更新在依赖未变化时会自动执行，一般不需要手动调用。",
+      "fields": {
+        "domain": {
+          "name": "域",
+          "description": "集成 domain（custom_components 目录名）。"
+        }
+      }
+    }
+  }
+}

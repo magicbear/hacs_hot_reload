@@ -1,0 +1,29 @@
+verify_hook:
+  name: Verify HACS hook
+  description: >
+    Check that HACS install methods are patched. If domain is set, run the
+    hooked async_pre_install / async_post_installation path against that
+    local custom integration (same as a HACS update with unchanged files).
+  fields:
+    domain:
+      name: Domain
+      description: Optional custom integration domain to run the hook against.
+      example: hot_reload_probe
+      selector:
+        text:
+
+reload:
+  name: Reload custom integration
+  description: >
+    Manually hot-reload one custom integration. HACS installs and updates are
+    already hooked and run this automatically when pip requirements did not
+    change. Use this service only for development or when files were edited
+    on disk outside HACS.
+  fields:
+    domain:
+      name: Domain
+      description: Integration domain (the custom_components folder name).
+      required: true
+      example: huawei_ups
+      selector:
+        text:

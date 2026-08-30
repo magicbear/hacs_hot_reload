@@ -1,0 +1,12 @@
+{
+  "domain": "hacs_hot_reload",
+  "name": "HACS Hot Reload",
+  "codeowners": ["@magicbear"],
+  "config_flow": true,
+  "documentation": "https://github.com/magicbear/hacs_hot_reload",
+  "after_dependencies": ["hacs"],
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/magicbear/hacs_hot_reload/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
