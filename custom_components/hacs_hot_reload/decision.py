@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 import os
 from typing import Any
 
-from .const import HACS_DOMAIN, HACS_SELF_REPO
+from .const import HACS_DOMAIN, HACS_SELF_REPO, MARKETPLACE_DOMAIN
 from .requirements import (
     RequirementDiff,
     diff_requirements,
@@ -92,7 +92,7 @@ def decide_hot_reload(repository: Any, snapshot: InstallSnapshot | None) -> Relo
     full_name = getattr(data, "full_name", None) if data is not None else None
     domain = repo_domain(repository) or (snapshot.domain if snapshot else None)
 
-    if full_name == HACS_SELF_REPO or domain == HACS_DOMAIN:
+    if full_name == HACS_SELF_REPO or domain in (HACS_DOMAIN, MARKETPLACE_DOMAIN):
         return ReloadDecision(
             False, "hacs_self_update", domain, bool(snapshot and snapshot.was_installed)
         )

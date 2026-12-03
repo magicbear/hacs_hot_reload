@@ -1,9 +1,9 @@
 verify_hook:
-  name: Verify HACS hook
+  name: Verify Marketplace/HACS hook
   description: >
-    Check that HACS install methods are patched. If domain is set, run the
+    Check that Marketplace/HACS install methods are patched. If domain is set, run the
     hooked async_pre_install / async_post_installation path against that
-    local custom integration (same as a HACS update with unchanged files).
+    local custom integration (same as a store update with unchanged files).
   fields:
     domain:
       name: Domain
@@ -15,10 +15,10 @@ verify_hook:
 reload:
   name: Reload custom integration
   description: >
-    Manually hot-reload one custom integration. HACS installs and updates are
+    Manually hot-reload one custom integration. Marketplace/HACS installs and updates are
     already hooked and run this automatically when pip requirements did not
     change. Use this service only for development or when files were edited
-    on disk outside HACS.
+    on disk outside the store.
   fields:
     domain:
       name: Domain

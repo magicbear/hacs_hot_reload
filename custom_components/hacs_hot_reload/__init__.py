@@ -11,7 +11,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from .const import DOMAIN, PATCH_ATTR, SERVICE_RELOAD, SERVICE_VERIFY_HOOK
-from .hacs_hook import async_setup_hacs_hook
+from .hacs_hook import async_setup_hacs_hook, get_backend_manager
 from .reloader import async_hot_reload_domain
 
 _LOGGER = logging.getLogger(__name__)
@@ -44,32 +44,34 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             _LOGGER.error("Manual hot reload of %s failed", domain)
 
     async def _verify_hook(call: ServiceCall) -> ServiceResponse:
-        """Confirm the HACS class is patched, optionally run the install hook."""
-        from .const import HACS_DOMAIN
+        """Confirm the active store is patched, optionally run its install hook."""
+        from .const import HACS_DOMAIN, MARKETPLACE_DOMAIN
 
-        info: dict[str, Any] = {"patched": False, "hacs_loaded": HACS_DOMAIN in hass.data}
-        try:
-            from custom_components.hacs.repositories.integration import (
-                HacsIntegrationRepository,
-            )
-        except ImportError:
-            info["error"] = "hacs_not_importable"
+        manager = get_backend_manager(hass, hook.backend_domain) if hook else None
+        info: dict[str, Any] = {
+            "patched": False,
+            "hacs_loaded": HACS_DOMAIN in hass.data,
+            "marketplace_loaded": bool(get_backend_manager(hass, MARKETPLACE_DOMAIN)),
+            "backend": hook.backend_domain if hook else None,
+        }
+        repository_cls = hook.integration_class if hook else None
+        if repository_cls is None:
+            info["error"] = "store_not_importable"
             return info
 
-        info["patched"] = bool(getattr(HacsIntegrationRepository, PATCH_ATTR, False))
+        info["patched"] = bool(getattr(repository_cls, PATCH_ATTR, False))
         info["post_installation"] = getattr(
-            HacsIntegrationRepository.async_post_installation, "__name__", "?"
+            repository_cls.async_post_installation, "__name__", "?"
         )
         domain = call.data.get("domain")
         if not domain:
             return info
 
-        hacs = hass.data.get(HACS_DOMAIN)
-        if hacs is None:
-            info["error"] = "hacs_not_in_hass_data"
+        if manager is None:
+            info["error"] = "store_not_loaded"
             return info
 
-        repo = HacsIntegrationRepository(hacs, f"local/{domain}")
+        repo = repository_cls(manager, f"local/{domain}")
         repo.data.domain = domain
         repo.data.installed = True
         repo.data.config_flow = True
@@ -117,7 +119,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
 
     _LOGGER.info(
-        "HACS Hot Reload is active: HACS integration installs/updates are hooked "
+        "HACS Hot Reload is active: Marketplace/HACS integration installs/updates are hooked "
         "and will hot-reload automatically when pip requirements are unchanged"
     )
     return True

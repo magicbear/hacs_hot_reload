@@ -35,6 +35,10 @@ def _repo(**kwargs):
 
 
 class DecisionTest(unittest.TestCase):
+    def test_marketplace_is_never_hot_reloaded(self) -> None:
+        decision = decide_hot_reload(_repo(domain="marketplace"), None)
+        self.assertFalse(decision.can_hot_reload)
+
     def test_first_install_is_discovered_without_restart(self) -> None:
         snap = InstallSnapshot(domain="demo", was_installed=False, local_path=None)
         decision = decide_hot_reload(_repo(installed=False), snap)

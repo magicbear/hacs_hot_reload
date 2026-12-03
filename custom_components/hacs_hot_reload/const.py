@@ -4,6 +4,7 @@ from __future__ import annotations
 
 DOMAIN = "hacs_hot_reload"
 HACS_DOMAIN = "hacs"
+MARKETPLACE_DOMAIN = "marketplace"
 HACS_SELF_REPO = "hacs/integration"
 
 SERVICE_RELOAD = "reload"
